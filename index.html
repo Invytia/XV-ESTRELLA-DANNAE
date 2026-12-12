@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis XV Años - Estrella Dannae</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             /* Paleta Golden Rose · Princesas */
@@ -154,11 +154,18 @@
             position: relative; overflow: hidden;
         }
 
-        .bg-pearl { background-color: var(--bg-pearl); }
+        /* Fondo perlado con resplandores rosados */
+        .bg-pearl {
+            background-color: var(--bg-pearl);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(232,180,184,0.28), transparent 38%),
+                radial-gradient(circle at 88% 55%, rgba(217,163,160,0.22), transparent 40%),
+                radial-gradient(circle at 25% 92%, rgba(244,194,194,0.25), transparent 35%);
+        }
         .bg-navy { background-color: var(--plum); color: #ffffff; position: relative; }
         .bg-black { background-color: var(--black-theme); color: #ffffff; position: relative; }
 
-        /* Cielo estrellado */
+        /* Cielo estrellado (fondos oscuros) en tonos rosados */
         .bg-navy::before, .bg-navy::after,
         .bg-black::before, .bg-black::after {
             content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
@@ -166,26 +173,42 @@
         }
         .bg-navy::before, .bg-black::before {
             background-image:
-                radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,235,225,0.9), rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 60px 80px, rgba(255,235,225,0.7), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 20px 30px, rgba(255,214,222,0.95), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 60px 80px, rgba(244,182,194,0.8), rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 120px 40px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 180px 150px, rgba(255,235,225,0.6), rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 260px 90px, rgba(255,235,225,0.9), rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 320px 170px, rgba(255,235,225,0.8), rgba(0,0,0,0));
+                radial-gradient(1px 1px at 180px 150px, rgba(232,180,184,0.8), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 260px 90px, rgba(255,214,222,0.95), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 320px 170px, rgba(244,182,194,0.9), rgba(0,0,0,0));
             background-size: 350px 350px;
             animation: starryNight 4s infinite alternate ease-in-out; opacity: 0.6;
         }
         .bg-navy::after, .bg-black::after {
             background-image:
-                radial-gradient(1px 1px at 40px 160px, rgba(255,235,225,0.7), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 40px 160px, rgba(244,182,194,0.8), rgba(0,0,0,0)),
                 radial-gradient(2px 2px at 140px 240px, #ffffff, rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 240px 50px, rgba(255,235,225,0.9), rgba(0,0,0,0)),
-                radial-gradient(1px 1px at 290px 200px, rgba(255,235,225,0.5), rgba(0,0,0,0)),
-                radial-gradient(1.5px 1.5px at 340px 280px, rgba(255,235,225,0.8), rgba(0,0,0,0));
+                radial-gradient(1.5px 1.5px at 240px 50px, rgba(255,214,222,0.95), rgba(0,0,0,0)),
+                radial-gradient(1px 1px at 290px 200px, rgba(232,180,184,0.7), rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 340px 280px, rgba(244,182,194,0.9), rgba(0,0,0,0));
             background-size: 400px 400px;
             animation: starryNight 6s infinite alternate-reverse ease-in-out; opacity: 0.5;
         }
         @keyframes starryNight { 0% { opacity: 0.2; transform: scale(1); } 100% { opacity: 0.9; transform: scale(1.05); } }
+
+        /* Capa de estrellas y brillos por sección (generada con JS) */
+        .star-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
+        .bg-star {
+            position: absolute; background-repeat: no-repeat; background-position: center; background-size: contain;
+            opacity: 0; animation-name: starTwinkle; animation-iteration-count: infinite; animation-timing-function: ease-in-out;
+        }
+        .bg-dot { position: absolute; border-radius: 50%; opacity: 0; animation-name: dotGlow; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+            50% { opacity: 0.9; transform: scale(1) rotate(45deg); }
+        }
+        @keyframes dotGlow {
+            0%, 100% { opacity: 0; transform: scale(0.4); }
+            50% { opacity: 0.85; transform: scale(1.2); }
+        }
 
         .bg-navy .info-title, .bg-black .info-title { color: var(--gold-soft); }
         .bg-navy .info-data, .bg-navy .title-script,
@@ -225,6 +248,24 @@
         }
         .bg-navy .info-data-script, .bg-black .info-data-script { color: #ffffff; }
 
+        /* Nombres de mamá y padrinos: letra clara y legible */
+        .info-data-name {
+            font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700;
+            font-style: normal; letter-spacing: 1px; color: var(--text-dark);
+            line-height: 1.25; margin-bottom: 8px; padding: 0 10px; max-width: 520px;
+        }
+
+        /* Fotos de la invitación (se muestran completas, sin recortes) */
+        .photo-frame {
+            width: 100%; max-width: 420px; margin: 55px auto 0 auto; padding: 10px;
+            background: #ffffff; border-radius: 2px; position: relative; z-index: 2;
+            box-shadow: 0 15px 40px rgba(183, 110, 121, 0.28);
+            border: 1px solid rgba(183, 110, 121, 0.25);
+        }
+        .photo-frame img { display: block; width: 100%; height: auto; }
+        .bg-navy .photo-frame, .bg-black .photo-frame {
+            box-shadow: 0 15px 40px rgba(0,0,0,0.45), 0 0 25px rgba(232,180,184,0.25);
+        }
 
         .btn-solid {
             display: inline-block; background-color: var(--navy-accent); color: #fff;
@@ -330,7 +371,8 @@
         #global-sparkles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1500; overflow: hidden; }
         .float-sparkle {
             position: absolute; bottom: -30px; width: 10px; height: 10px;
-            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="%23D9A3A0"/></svg>') center/contain no-repeat;
+            background-repeat: no-repeat; background-position: center; background-size: contain;
+            filter: drop-shadow(0 0 4px rgba(232,150,170,0.7));
             opacity: 0; animation-name: floatUp; animation-timing-function: ease-in-out; animation-iteration-count: infinite;
         }
         @keyframes floatUp {
@@ -347,6 +389,7 @@
             .section-block { padding: 80px 15px; }
             .info-data { font-size: 28px; }
             .info-data-script { font-size: 34px; }
+            .info-data-name { font-size: 30px; }
             .map-box { height: 260px; }
             .envelope { width: 300px; height: 195px; }
             .envelope::before, .envelope::after { border-left-width: 150px; border-right-width: 150px; border-top-width: 97px; border-bottom-width: 97px; }
@@ -406,12 +449,17 @@
             </p>
 
             <p class="anim-element anim-fade-up delay-4 body-serif" style="margin-top: 25px;">
-                "Mi gran noche ha llegado y tu lugar ya está apartado: te espero para celebrar mis XV años."
+                "Mi gran día ha llegado y tu lugar ya está apartado: te espero para celebrar mis XV años."
             </p>
 
             <p class="anim-element anim-fade-up delay-4 body-serif" style="margin-top: 25px;">
                 ¡Prepárate para bailar y disfrutar!
             </p>
+
+            <!-- Foto 1 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/1.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
 
         </section>
 
@@ -453,8 +501,13 @@
                 <div class="countdown-item"><div class="countdown-number" id="cd-seconds">00</div><div class="countdown-label">Seg</div></div>
             </div>
 
-            <!-- TODO: ajustar hora si cambia la ceremonia (22:00Z = 4:00 p.m. CDMX) -->
-            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Estrella+Dannae&dates=20270123T220000Z/20270124T060000Z&location=Templo+de+Cristo+Rey,+Cuajimalpa,+CDMX&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
+            <!-- Misa 1:00 p.m. CDMX = 19:00Z -->
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Estrella+Dannae&dates=20270123T190000Z/20270124T030000Z&location=Templo+de+Cristo+Rey,+Cuajimalpa,+CDMX&details=Celebremos+juntos+este+d%C3%ADa+tan+especial" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agendar Evento</a>
+
+            <!-- Foto 2 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/2.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
         </section>
 
         <!-- Familia -->
@@ -467,15 +520,20 @@
                 Con el amor de mi mamá
                 <div class="sparkle" style="top:-10px; right:-15px;"></div>
             </div>
-            <div class="anim-element anim-fade-up delay-2 info-data-script">Estrella Marycruz Pérez Vázquez</div>
+            <div class="anim-element anim-fade-up delay-2 info-data-name">Estrella Marycruz Pérez Vázquez</div>
 
             <div class="anim-element anim-fade-up delay-4 info-title sparkle-container" style="margin-top: 50px;">
                 Y mis Padrinos
                 <div class="sparkle" style="top:-5px; left:-20px; animation-delay:0.5s;"></div>
             </div>
-            <div class="anim-element anim-fade-up delay-4 info-data-script" style="font-size: 36px;">Lucero Vázquez Rivera</div>
-            <div class="anim-element anim-fade-up delay-4" style="font-family: 'Cinzel', serif; font-size: 16px; color: var(--navy-accent); margin: 10px 0;">&</div>
-            <div class="anim-element anim-fade-up delay-4 info-data-script" style="font-size: 36px;">Luis Ramírez Salazar</div>
+            <div class="anim-element anim-fade-up delay-4 info-data-name">Lucero Vázquez Rivera</div>
+            <div class="anim-element anim-fade-up delay-4" style="font-family: 'Cinzel', serif; font-size: 18px; color: var(--navy-accent); margin: 10px 0;">&</div>
+            <div class="anim-element anim-fade-up delay-4 info-data-name">Luis Ramírez Salazar</div>
+
+            <!-- Foto 3 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/3.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
 
         </section>
 
@@ -490,14 +548,18 @@
                 <div class="sparkle s-light" style="top:-10px; right:-20px;"></div>
             </div>
 
-            <!-- TODO: confirmar horarios con la clienta (el formulario no incluyó itinerario) -->
-            <div class="anim-element anim-fade-up delay-2 info-data" style="margin-top: 20px;">4:00 p.m.</div>
+            <div class="anim-element anim-fade-up delay-2 info-data" style="margin-top: 20px;">1:00 p.m.</div>
             <div class="anim-element anim-fade-up delay-3 body-serif" style="font-size: 26px;">Ceremonia Religiosa</div>
             <p class="anim-element anim-fade-up delay-3 body-serif" style="font-size: 18px; margin-top: 5px;">Templo de Cristo Rey</p>
 
-            <div class="anim-element anim-fade-up delay-2 info-data" style="margin-top: 40px;">6:00 p.m.</div>
+            <div class="anim-element anim-fade-up delay-2 info-data" style="margin-top: 40px;">2:15 p.m.</div>
             <div class="anim-element anim-fade-up delay-3 body-serif" style="font-size: 26px;">Recepción</div>
             <p class="anim-element anim-fade-up delay-3 body-serif" style="font-size: 18px; margin-top: 5px;">Salón El Roble</p>
+
+            <!-- Foto 4 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/4.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
 
         </section>
 
@@ -521,6 +583,11 @@
                     <iframe src="https://www.google.com/maps?q=Templo+de+Cristo+Rey,+Av.+Monte+de+las+Cruces+68,+Las+Maromas,+Cuajimalpa+de+Morelos,+05710+San+Lorenzo+Acopilco,+CDMX&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
                 <a href="https://www.google.com/maps/search/?api=1&query=Templo+de+Cristo+Rey,+Av.+Monte+de+las+Cruces+68,+Las+Maromas,+Cuajimalpa+de+Morelos,+05710+San+Lorenzo+Acopilco,+CDMX" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid" style="margin-top: 10px;">Ver Ubicación</a>
+            </div>
+
+            <!-- Foto 5 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame" style="margin-top: 80px;">
+                <img src="assets/5.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
             </div>
 
             <!-- Recepción -->
@@ -548,9 +615,15 @@
                 Código de Vestimenta
                 <div class="sparkle s-light" style="top:-10px; right:-20px;"></div>
             </div>
+            <div class="anim-element anim-fade-up delay-2 info-data" style="font-size: 48px; margin-top: 10px; letter-spacing: 4px; text-transform: uppercase;">Formal</div>
             <p class="anim-element anim-fade-up delay-3 body-serif" style="font-size: 24px; margin-top: 25px;">
-                Te pedimos amablemente no asistir en tono <strong style="font-style: normal; color: var(--gold-soft);">golden rose</strong> ni en color <strong style="font-style: normal; color: var(--gold-soft);">rosa</strong>, ya que estos colores están reservados para la quinceañera.
+                Te pedimos amablemente no vestir de color <strong style="font-style: normal; color: var(--gold-soft);">rosa</strong>, ya que este color está reservado para la quinceañera.
             </p>
+
+            <!-- Foto 6 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/6.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
 
         </section>
 
@@ -574,6 +647,11 @@
             </div>
 
             <a href="https://open.spotify.com/playlist/7Gx6uPQmavDcshmCliehYO?si=117823fb46894305&pt=78cbb25e66e15596d13326487c741227" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Agregar Canciones</a>
+
+            <!-- Foto 7 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/7.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
         </section>
 
         <!-- Galería en vivo -->
@@ -594,6 +672,11 @@
                 </span>
             </p>
             <a href="https://drive.google.com/drive/folders/134zY3VJt4fHD-J49JkCOmyppuw_MJXcG?usp=sharing" target="_blank" class="anim-element anim-fade-up delay-4 btn-solid">Subir mis Fotos</a>
+
+            <!-- Foto 8 -->
+            <div class="anim-element anim-zoom delay-2 photo-frame">
+                <img src="assets/8.jpg" alt="Estrella Dannae" loading="lazy" onerror="this.parentElement.style.display='none'">
+            </div>
 
         </section>
 
@@ -731,14 +814,22 @@
             document.querySelectorAll('.anim-element').forEach(el => observer.observe(el));
         });
 
-        // --- DESTELLOS FLOTANTES ---
+        // --- ESTRELLAS Y BRILLOS ---
+        function starSVG(color) {
+            const svg = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C12 5.5 16.5 10 22 10C16.5 10 12 14.5 12 20C12 14.5 7.5 10 2 10C7.5 10 12 5.5 12 0Z" fill="${color}"/></svg>`;
+            return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+        }
+
+        // Destellos flotantes globales (suben por la pantalla)
         (function createGlobalSparkles() {
             const container = document.getElementById('global-sparkles');
-            for (let i = 0; i < 22; i++) {
+            const colors = ['#D9A3A0', '#E8A5B5', '#F3C1CC', '#B76E79', '#F7D6DC'];
+            for (let i = 0; i < 40; i++) {
                 const s = document.createElement('div');
                 s.className = 'float-sparkle';
+                s.style.backgroundImage = starSVG(colors[i % colors.length]);
                 s.style.left = Math.random() * 100 + 'vw';
-                const size = 6 + Math.random() * 12;
+                const size = 6 + Math.random() * 14;
                 s.style.width = size + 'px';
                 s.style.height = size + 'px';
                 const duration = 9 + Math.random() * 10;
@@ -748,10 +839,61 @@
             }
         })();
 
+        // Estrellas, destellos y puntos brillantes fijos en el fondo de cada sección
+        (function createSectionStars() {
+            const lightPalette = ['#B76E79', '#D9A3A0', '#E8A5B5', '#C98B96', '#F0B8C4']; // sobre fondo claro
+            const darkPalette  = ['#F3C1CC', '#F7D6DC', '#E8A5B5', '#FFFFFF', '#F4B6C2'];  // sobre fondo oscuro
+
+            document.querySelectorAll('.section-block').forEach(section => {
+                const isDark = section.classList.contains('bg-navy') || section.classList.contains('bg-black');
+                const palette = isDark ? darkPalette : lightPalette;
+                const layer = document.createElement('div');
+                layer.className = 'star-layer';
+
+                // Estrellas de 4 puntas
+                for (let i = 0; i < 24; i++) {
+                    const color = palette[Math.floor(Math.random() * palette.length)];
+                    const st = document.createElement('div');
+                    st.className = 'bg-star';
+                    const size = 8 + Math.random() * 20;
+                    st.style.width = size + 'px';
+                    st.style.height = size + 'px';
+                    st.style.left = Math.random() * 96 + '%';
+                    st.style.top = Math.random() * 96 + '%';
+                    st.style.backgroundImage = starSVG(color);
+                    st.style.filter = `drop-shadow(0 0 5px ${color})`;
+                    const dur = 2.5 + Math.random() * 4;
+                    st.style.animationDuration = dur + 's';
+                    st.style.animationDelay = (Math.random() * dur) + 's';
+                    layer.appendChild(st);
+                }
+
+                // Puntos brillantes (brillo suave)
+                for (let i = 0; i < 28; i++) {
+                    const color = palette[Math.floor(Math.random() * palette.length)];
+                    const d = document.createElement('div');
+                    d.className = 'bg-dot';
+                    const size = 2 + Math.random() * 4;
+                    d.style.width = size + 'px';
+                    d.style.height = size + 'px';
+                    d.style.left = Math.random() * 98 + '%';
+                    d.style.top = Math.random() * 98 + '%';
+                    d.style.background = color;
+                    d.style.boxShadow = `0 0 ${6 + size * 2}px ${size}px ${color}66`;
+                    const dur = 2 + Math.random() * 5;
+                    d.style.animationDuration = dur + 's';
+                    d.style.animationDelay = (Math.random() * dur) + 's';
+                    layer.appendChild(d);
+                }
+
+                section.appendChild(layer);
+            });
+        })();
+
         // --- CUENTA ATRÁS ---
-        // TODO: ajustar la hora si cambia la ceremonia (actualmente 4:00 p.m. CDMX)
+        // Misa: 1:00 p.m. CDMX
         (function initCountdown() {
-            const targetDate = new Date("2027-01-23T16:00:00-06:00").getTime();
+            const targetDate = new Date("2027-01-23T13:00:00-06:00").getTime();
             const elDays = document.getElementById('cd-days');
             const elHours = document.getElementById('cd-hours');
             const elMinutes = document.getElementById('cd-minutes');
